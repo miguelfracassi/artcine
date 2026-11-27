@@ -1,0 +1,19 @@
+async function pague(slug) {
+  shell('<p>Carregando…</p>', 'i');
+  const ck = JSON.parse(sessionStorage.ck || 'null'); if (!ck || ck.slug !== slug) return go(`/filmes/comprar/${slug}/checkout`);
+  const { m, ss } = await getMovie(slug), s = ss.find(x => x.id === ck.sid); if (!s) return go(`/filmes/${slug}`);
+  document.getElementById('in').innerHTML = `<div class="box up" style="margin-top:0"><h2>Forma de pagamento</h2><p style="opacity:.8;margin-top:6px">${ck.people}× ${esc(m.title)} — ${when(s).full} — <b style="color:var(--gold)">${R(ck.people * s.price)}</b></p>
+  <div class="pay">${[['💳', 'Débito'], ['💎', 'Crédito'], ['⚡', 'PIX']].map(([i, n]) => `<div class="pm" data-m="${n}"><em>${i}</em>${n}</div>`).join('')}</div></div>`;
+  document.querySelectorAll('.pm').forEach(b => b.onclick = async () => {
+    b.innerHTML = '<em>⏳</em>Processando…';
+    await new Promise(r => setTimeout(r, 1300));
+    try {
+      const p = await api('/purchases', { method: 'POST', body: { movie_id: m.id, session_id: s.id, people: ck.people, method: b.dataset.m } });
+      sessionStorage.removeItem('ck');
+      document.getElementById('in').innerHTML = `<div class="box" style="margin-top:0;text-align:center"><div class="ok">✓</div><h2>Ingressos Comprados!</h2>
+      <p style="opacity:.85;margin-top:8px">O código do seu ingresso e compra para retirar os ingressos em nossa bilheteria é:</p>${ticket(p)}
+      <p style="opacity:.85;margin:10px 0 16px">Você pode salvar em PDF clicando abaixo ou acesse <a data-l href="/minhascompras" style="color:var(--gold)">/minhascompras</a>.</p>
+      <div class="noprint" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn sm" onclick="print()">📄 Salvar em PDF</button><a data-l href="/minhascompras" class="btn sm ghost">Minhas compras</a></div></div>`;
+    } catch (x) { toast(x.message); }
+  });
+}
