@@ -1,0 +1,19 @@
+ART CINE - como colocar na Vercel
+1. Crie um banco no Neon (neon.tech) e copie a connection string.
+2. Suba esta pasta na Vercel (GitHub ou "vercel" na pasta).
+3. Em Settings > Environment Variables adicione:
+   DATABASE_URL = (connection string do Neon)
+   SECRET       = (qualquer texto longo)
+   ADMIN_EMAIL  = (seu e-mail; so ele edita filmes, banners e sessoes)
+4. Faca o deploy. Na primeira visita as tabelas e os filmes de exemplo sao criados sozinhos.
+5. Crie sua conta com o e-mail do ADMIN_EMAIL e use /filmesartcine, /bannerspromocionais, /venderartcine e /comprasdefilmes.
+
+API PARA OUTROS SISTEMAS (buscar ingresso pelo codigo)
+- Na Vercel adicione a variavel PARTNER_KEY (texto longo secreto) e faca novo deploy.
+- GET https://SEU-SITE/api/ingresso/K7M2QX   com o header  x-api-key: SUA_CHAVE
+  Retorna JSON: code, title, date, time, people, total, method, user_name, created_at.
+  404 se o codigo nao existe. Exemplo em JS:
+    const r = await fetch('https://SEU-SITE/api/ingresso/' + codigo, { headers: { 'x-api-key': CHAVE } });
+    const ingresso = await r.json(); if (ingresso.found) imprimir(ingresso);
+- Use a chave so no servidor do outro sistema (quem ve a chave consegue consultar ingressos).
+- Codigos novos tem 6 letras/numeros (ex: K7M2QX). Os antigos (AC-...) continuam funcionando.
