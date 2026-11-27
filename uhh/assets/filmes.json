@@ -1,0 +1,16 @@
+{
+  "cinema": "ArtCine",
+  "endereco": "Rua Exemplo, 123 · Centro",
+  "preco": { "inteira": 30, "meia": 15 },
+  "filmes": [
+    { "id": "farofeiros", "nome": "Os Farofeiros", "genero": "Comédia", "duracao": "1h 35min", "classificacao": "12 anos", "sala": "Sala 1",
+      "sinopse": "Uma turma lotada de comida e confusão invade a praia para um dia que não sai como planejado.",
+      "cor": ["#ff7a18", "#af002d"], "sessoes": ["14:00", "16:30", "19:00", "21:30"] },
+    { "id": "minhamae3", "nome": "Minha Mãe é uma Peça 3", "genero": "Comédia", "duracao": "1h 50min", "classificacao": "12 anos", "sala": "Sala 2",
+      "sinopse": "Dona Hermínia está de volta, mais exagerada do que nunca, para mais uma rodada de confusões em família.",
+      "cor": ["#7f00ff", "#e100ff"], "sessoes": ["15:00", "17:30", "20:00"] },
+    { "id": "vaiquecola", "nome": "Vai que Cola: O Filme", "genero": "Comédia", "duracao": "1h 40min", "classificacao": "12 anos", "sala": "Sala 3",
+      "sinopse": "A turma do pensionato se mete em mais uma aventura cheia de trapalhadas.",
+      "cor": ["#11998e", "#38ef7d"], "sessoes": ["14:30", "18:00", "20:30"] }
+  ]
+}
