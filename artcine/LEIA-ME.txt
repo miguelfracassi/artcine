@@ -1,0 +1,9 @@
+ART CINE - como colocar na Vercel
+1. Crie um banco no Neon (neon.tech) e copie a connection string.
+2. Suba esta pasta na Vercel (GitHub ou "vercel" na pasta).
+3. Em Settings > Environment Variables adicione:
+   DATABASE_URL = (connection string do Neon)
+   SECRET       = (qualquer texto longo)
+   ADMIN_EMAIL  = (seu e-mail; so ele edita filmes, banners e sessoes)
+4. Faca o deploy. Na primeira visita as tabelas e os filmes de exemplo sao criados sozinhos.
+5. Crie sua conta com o e-mail do ADMIN_EMAIL e use /filmesartcine, /bannerspromocionais, /venderartcine e /comprasdefilmes.
