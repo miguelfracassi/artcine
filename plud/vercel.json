@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/filmes/comprar/:slug/checkout/pague", "destination": "/pague" },
+    { "source": "/filmes/comprar/:slug/checkout", "destination": "/checkout" },
+    { "source": "/filmes/:slug", "destination": "/filme" }
+  ]
+}
