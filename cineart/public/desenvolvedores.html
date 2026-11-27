@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API — Art+</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>pre{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;margin:10px 0 18px}code{font-family:ui-monospace,Menlo,monospace}ol.st{margin:10px 0 20px 20px;line-height:1.8}.dv{max-width:820px;margin:auto;padding:36px 16px}.dv h3{margin:26px 0 6px;font-weight:500;font-size:20px}.dv .f{margin:0}.row3{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}@media(max-width:700px){.row3{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="/common.js"></script>
+<script>
+app.innerHTML = `${bg()}<div class="dv"><div class="box g up" style="margin-top:0">
+<a href="/" class="noprint">${logo(30)}</a>
+<small class="eyebrow" style="margin-top:22px">Desenvolvedores</small><h2 class="ttl">API de ingressos</h2>
+<p style="opacity:.75;line-height:1.6">Consulte qualquer compra pelo código a partir de outro sistema.</p>
+
+<h3>Como pegar a chave</h3>
+<ol class="st"><li>Crie um texto longo e secreto (ex.: 40 letras e números aleatórios). Ele é a sua chave.</li>
+<li>Na <b>Vercel</b>: projeto → <b>Settings</b> → <b>Environment Variables</b> → adicione <code>PARTNER_KEY</code> com esse texto.</li>
+<li>Faça um novo <b>Deploy</b> para a chave valer.</li>
+<li>Guarde a chave só no servidor do outro sistema. Quem tiver a chave consulta os ingressos.</li></ol>
+
+<h3>Consultar um ingresso</h3>
+<pre><code>GET /api/ingresso/K7M2QX
+x-api-key: SUA_CHAVE</code></pre>
+<pre><code>const r = await fetch('https://SEU-SITE/api/ingresso/' + codigo, {
+  headers: { 'x-api-key': CHAVE }
+});
+const ing = await r.json();
+if (ing.found) console.log(ing.title, ing.date, ing.time, ing.people, ing.total);</code></pre>
+<p style="opacity:.75;font-size:14px">Retorna: code, title, date, time, people, total, method, user_name, created_at. Código inexistente: 404. Chave errada: 401.</p>
+
+<h3>Testar agora</h3>
+<form id="t" class="row3 noprint"><label class="f">Código<input id="c" placeholder="K7M2QX" required style="text-transform:uppercase"></label><label class="f">Chave<input id="k" type="password" placeholder="PARTNER_KEY" required></label><button class="btn sm">Buscar</button></form>
+<div class="err" id="err" style="margin-top:14px"></div><div id="out"></div>
+</div></div>`;
+document.getElementById('t').onsubmit = async e => {
+  e.preventDefault(); const er = document.getElementById('err'), o = document.getElementById('out'); er.style.display = 'none'; o.innerHTML = '';
+  try {
+    const r = await fetch('/api/ingresso/' + encodeURIComponent(c.value.trim()), { headers: { 'x-api-key': k.value } }), j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Erro');
+    o.innerHTML = ticket(j) + '<button class="btn sm noprint" onclick="print()">' + ic('download', 16) + ' Imprimir</button>';
+  } catch (x) { er.style.display = 'block'; er.textContent = x.message; }
+};
+</script>
+</body>
+</html>
